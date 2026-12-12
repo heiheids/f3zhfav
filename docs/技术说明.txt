@@ -1,0 +1,86 @@
+====================================================================
+F3中文翻译与收藏管理 — 技术说明
+作者：黑山大叔  https://space.bilibili.com/19428259  https://github.com/heiheids
+版本：1.0.0   目标：Minecraft 26.4-NeoForge / Java 21+ / class 文件 65
+====================================================================
+
+一、总体设计
+  不使用 Mixin、不引入任何第三方依赖（仅使用游戏与 NeoForge 自带 API）。
+  通过 NeoForge 的 ScreenEvent.Opening 事件，在原版调试选项页面
+  （net.minecraft.client.gui.screens.debug.DebugOptionsScreen，F3+F6 打开）
+  即将显示时，替换为增强版页面 F3DebugOptionsScreen。
+
+  关键事实（经反汇编核实）：
+  - 本版本 Gui.setScreen 的 NeoForge 补丁逻辑为：post(Opening) 后若事件
+    被取消则不打开任何界面；未取消则使用 event.getNewScreen() 的结果。
+    因此钩子只调用 setNewScreen()，不 cancel()，且对已是增强版的实例
+    直接返回，避免任何循环。
+  - 增强版继承原版 DebugOptionsScreen（而非另造新类），使
+    KeyboardHandler 中 "instanceof DebugOptionsScreen" 的 F6 开关、
+    getOptionList() 空指针保护等原版行为全部保持。
+  - 页面每行选项的名称即注册表路径字符串（Component.literal(path)），
+    因此中文翻译以 "路径→中文" 数据表实现（EntryZh）。
+  - Fabric 变体（26.4-Fabric）：Fabric 版游戏 jar 未经 NeoForge 补丁、
+    无屏幕打开事件，故用 GuiMixin 在 Gui.setScreen 的 HEAD 注入：
+    命中原版调试选项页时以增强版页面递归调用一次 setScreen 后立即
+    return 跳过原版逻辑（递归进入时守卫条件不再命中）。入口类
+    F3ZhFavFabric 实现 ClientModInitializer，负责注入配置目录、
+    加载收藏数据。两个变体共享全部 UI/翻译/收藏代码。
+    ⚠ 实测坑：HEAD 注入代码里的裸 return 不能跳过原方法体（原方法体
+    仍会执行并覆盖字段），必须用 @Inject(cancellable=true)+ci.cancel()。
+
+二、模块划分（src/main/java/com/heishan/f3zhfav/）
+  F3ZhFavMod.java            @Mod 入口；客户端时初始化客户端模块。
+  client/F3ZhFavClient.java  加载收藏数据、注册事件监听。
+  client/DebugOptionsHook.java
+                             ScreenEvent.Opening 监听：替换目标页面。
+  client/config/FavStore.java
+                             收藏持久化：config/f3zhfav/favorites.txt，
+                             每行一个路径，顺序即置顶顺序。
+  client/i18n/Lang.java      语言检测：options.languageCode 以 zh 开头。
+  client/i18n/EntryZh.java   51 个调试条目的中文翻译数据表（集中管理）。
+  client/ui/F3DebugOptionsScreen.java
+                             增强页面：复刻原版头部（标题/搜索/副标题）、
+                             内容列表、底部（配置档/缩放/完成）。
+  client/ui/OptionRowList.java
+                             ContainerObjectSelectionList 子类：构建行、
+                             收藏置顶排序（收藏在前，其余按 分类排序键→路径，
+                             与原版 COMPARATOR 一致）、搜索过滤、行高决策。
+  client/ui/OptionRowEntry.java
+                             选项行：心形按钮 + 名称（中文用户其下加中文行）
+                             + 三个状态循环按钮（复刻原版构造与刷新逻辑）。
+  client/ui/CategoryRowEntry.java
+                             分类标题行（含"收藏置顶"分组标题），
+                             使用原版同款 FocusableTextWidget。
+  client/ui/RowEntry.java    行公共基类（对应原版 AbstractOptionEntry）。
+  client/ui/HeartButton.java 心形按钮：AbstractWidget 子类，fill() 像素
+                             绘制（7x6 图案 x2 缩放），点击切换收藏。
+
+三、界面行为细节
+  - 行高：英文用户 20px（与原版一致）；中文用户有翻译的行 30px，
+    名称 y+4、中文 y+15，按钮垂直居中。
+  - 心形位于行左（x=内容左+2，垂直居中），名称右移 20px 避让。
+  - 状态按钮尺寸/颜色/行为与原版一致（60x16，三态循环，
+    setStatus+save+配置档按钮去激活+行刷新）。
+  - 配置档按钮激活态逻辑与原版一致（点击后全部 active=true，
+    被点击者 active=false；初始 active=!isUsingProfile）。
+  - 搜索：EditBox 输入即过滤（按路径 contains，与原版一致）。
+  - 收藏变更：FavStore.toggle → 整列表重建（保持当前搜索词）。
+
+四、构建（tools/build.ps1）
+  1. 依赖 jar 自动从游戏 libraries 目录定位（neoforge-universal、bus、
+     loader、slf4j-api、jspecify、mergetool-api、fastutil、brigadier、
+     datafixerupper）。
+  2. 编译器自动选择 JDK 25（loader jar 为 class 69），产物 --release 21。
+  3. jar 组装：class + META-INF/neoforge.mods.toml + assets/f3zhfav/**。
+  4. -Deploy 参数将 jar 复制到游戏版本 mods 文件夹（约定允许的例外）。
+  5. 工程迁移：仅修改 tools/game.path.txt 即可。
+
+五、版本号规则
+  发布名 = f3zhfav-neoforge-26.4-<版本>.jar（模组名+API名+版本）。
+  1.0.0 为新增版本；后续任何工程修改而版本号未动时，第三段 +1。
+
+六、已知边界
+  - 其他模组注册的调试条目若无中文翻译，则不显示中文行（心形仍可用）。
+  - 页面渲染依赖原版公开 API；若游戏大版本更新导致 API 变化，
+    需同步调整 F3DebugOptionsScreen 与 OptionRowEntry。

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "f3zhfav",
+  "version": "{MODVER}",
+  "name": "F3中文翻译与收藏管理",
+  "description": "F3中文翻译与收藏管理：为 F3+F6 调试选项页面的每一行选项提供中文名称翻译（仅中文用户显示），并在每行左侧提供心形收藏标记，勾选后该选项置顶显示；英文用户仅启用心形标记功能。语言自动检测。\nF3 Chinese translation & favorites manager: Chinese name line under each option row of the F3+F6 debug options screen (Chinese users only), plus a heart mark per row to pin options to the top; English users get the heart feature only.\n作者：黑山大叔 https://space.bilibili.com/19428259 GitHub：https://github.com/heiheids",
+  "authors": [
+    "黑山大叔"
+  ],
+  "contact": {
+    "homepage": "https://space.bilibili.com/19428259",
+    "issues": "https://github.com/heiheids/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.heishan.f3zhfav.fabric.F3ZhFavFabric"
+    ]
+  },
+  "mixins": [
+    "f3zhfav.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">={FABLOADER}",
+    "minecraft": ">={GAMEVER} <{GAMEVER_NEXT}",
+    "java": ">=21"
+  }
+}

@@ -1,0 +1,73 @@
+====================================================================
+F3中文翻译与收藏管理 — 模组使用说明（中文 / English）
+作者：黑山大叔  主页：https://space.bilibili.com/19428259
+GitHub：https://github.com/heiheids
+适用：Minecraft 26.4-NeoForge（Neoforge 26.4.0.0-beta+，仅客户端）
+====================================================================
+
+【中文】
+
+一、安装
+  本模组提供两个加载器变体，按游戏版本二选一放入 mods 文件夹即可，
+  无需其他前置模组（仅客户端）：
+  - NeoForge 版本（26.4-NeoForge）：f3zhfav-neoforge-26.4-<版本>.jar
+  - Fabric  版本（26.4-Fabric）：  f3zhfav-fabric-26.4-<版本>.jar
+
+二、打开方式
+  进入游戏后按 F3+F6（原版打开"调试选项"页面的组合键），
+  本模组会自动接管该页面，界面布局、搜索、配置档、缩放按钮与原版一致。
+
+三、心形收藏（所有语言用户可用）
+  1. 每一行选项的最左侧有一个心形标记。
+  2. 点击心形：灰色=未收藏，红色=已收藏。
+  3. 收藏后的选项会显示在列表最上方的"收藏置顶"分组中（按收藏先后排序）。
+  4. 再次点击心形可取消收藏，选项回到原来的分类位置。
+  5. 收藏数据保存在游戏目录 config/f3zhfav/favorites.txt，
+     每行一个条目路径，可手动编辑。
+
+四、中文翻译行（仅中文用户）
+  1. 模组自动检测游戏语言：语言代码以 zh 开头（如 zh_cn、zh_tw）即中文用户。
+  2. 中文用户：每行选项名称下方会多出一行灰色中文名称（如 player_position → 玩家坐标）。
+  3. 英文（及其他语言）用户：不显示翻译行，仅保留心形收藏功能。
+  4. 翻译表覆盖游戏自带的全部 51 个调试条目；其他模组新增的条目若无翻译则不显示中文行。
+
+五、状态按钮
+  每行右侧三个按钮（始终 / 叠加 / 关闭）与原版行为完全一致：
+  控制该调试信息是始终显示、仅在 F3 叠加层显示，还是关闭。
+
+六、关闭页面
+  再次按 F3+F6、按 Esc 或点击右下角"完成"按钮均可关闭。
+
+【English】
+
+1. Install: two loader variants are provided, pick one per game version
+   and drop it into the game's "mods" folder. Client-side only, no other
+   prerequisites:
+   - NeoForge (26.4-NeoForge): f3zhfav-neoforge-26.4-<version>.jar
+   - Fabric   (26.4-Fabric):   f3zhfav-fabric-26.4-<version>.jar
+
+2. Open: press F3+F6 in game (the vanilla shortcut for the debug options
+   screen). This mod transparently replaces that screen; layout, search,
+   profile buttons and debug-scale button stay vanilla.
+
+3. Heart favorites (all users):
+   - Each option row has a heart mark on the left.
+   - Click it to toggle: gray = not favorited, red = favorited.
+   - Favorited options are pinned to the top of the list under a
+     "Favorites (pinned)" header, ordered by the order you favorited them.
+   - Click again to unpin; the option returns to its category position.
+   - Data is stored in config/f3zhfav/favorites.txt (one entry path per
+     line) and can be edited manually.
+
+4. Chinese annotation line (Chinese users only):
+   - The mod auto-detects the game language; codes starting with "zh"
+     (zh_cn / zh_tw / ...) enable the annotation line.
+   - Chinese users see a gray Chinese name under each option row
+     (e.g. player_position -> 玩家坐标).
+   - English and other users see only the heart feature, no annotation.
+   - The table covers all 51 vanilla debug entries; entries added by other
+     mods without a translation simply show no annotation line.
+
+5. Status buttons (Always / In overlay / Off) behave exactly like vanilla.
+
+6. Close the screen with F3+F6 again, Esc, or the Done button.

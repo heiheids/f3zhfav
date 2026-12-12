@@ -1,0 +1,12 @@
+compiling shared (10) for 26.4...
+E:\Project\F3����������ʾ\src\main\java\com\heishan\f3zhfav\client\ui\RowEntry.java:30: ����: �Ҳ�������
+            Optional<GuiEventListener> hit = child.getChildAt(x, y);
+                                                  ^
+  ����:   ���� getChildAt(double,double)
+  λ��: ����ΪGuiEventListener�ı��� child
+1 ������
+Exception: E:\Project\F3设置中文显示\tools\build.ps1:129
+Line |
+ 129 |  if ($LASTEXITCODE -ne 0) { throw 'javac shared failed' }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | javac shared failed

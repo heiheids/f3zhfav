@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/heiheids/issues"
+
+[[mods]]
+modId = "f3zhfav"
+version = "{MODVER}"
+displayName = "F3中文翻译与收藏管理"
+authors = "黑山大叔"
+displayURL = "https://space.bilibili.com/19428259"
+description = '''
+F3中文翻译与收藏管理：为 F3+F6 调试选项页面的每一行选项提供中文名称翻译（仅中文用户显示），并在每行左侧提供心形收藏标记，勾选后该选项置顶显示；英文用户仅启用心形标记功能。语言自动检测。
+F3 Chinese translation & favorites manager: adds a Chinese name line under each option row of the F3+F6 debug options screen (shown to Chinese users only), plus a heart mark on the left of every row to pin options to the top; English users get the heart feature only. Language is auto-detected.
+作者：黑山大叔 https://space.bilibili.com/19428259 GitHub：https://github.com/heiheids
+'''
+
+[[dependencies.f3zhfav]]
+modId = "neoforge"
+type = "required"
+versionRange = "{NEO_RANGE}"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.f3zhfav]]
+modId = "minecraft"
+type = "required"
+versionRange = "[{GAMEVER},{GAMEVER_NEXT})"
+ordering = "NONE"
+side = "CLIENT"
