@@ -1,7 +1,7 @@
 # F3中文翻译与收藏管理 / F3 Chinese Translation & Favorites Manager
 
-Minecraft 26.3 / 26.4 客户端模组（NeoForge 与 Fabric 双加载器）。
-Client-side mod for Minecraft 26.3 / 26.4 (NeoForge & Fabric).
+Minecraft 26.3 / 26.4 / 26.4.1 客户端模组（NeoForge 与 Fabric 双加载器）。
+Client-side mod for Minecraft 26.3 / 26.4 / 26.4.1 (NeoForge & Fabric).
 
 ## 功能 / Features
 
@@ -21,8 +21,9 @@ Pick the jar matching your game version and drop it into the `mods` folder (clie
 
 | 游戏版本 Game version | NeoForge | Fabric |
 |---|---|---|
-| 26.3 | `f3zhfav-neoforge-26.3-1.0.1.jar` | `f3zhfav-fabric-26.3-1.0.1.jar` |
-| 26.4 | `f3zhfav-neoforge-26.4-1.0.1.jar` | `f3zhfav-fabric-26.4-1.0.1.jar` |
+| 26.3 | `f3zhfav-neoforge-26.3-1.0.2.jar` | `f3zhfav-fabric-26.3-1.0.2.jar` |
+| 26.4 | `f3zhfav-neoforge-26.4-1.0.2.jar` | `f3zhfav-fabric-26.4-1.0.2.jar` |
+| 26.4.1 | `f3zhfav-neoforge-26.4.1-1.0.2.jar` | `f3zhfav-fabric-26.4.1-1.0.2.jar` |
 
 ## 使用 / Usage
 

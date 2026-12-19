@@ -4,7 +4,7 @@ param([string]$GameVer = '26.4', [switch]$Deploy)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$modVersion = '1.0.1'
+$modVersion = '1.0.2'
 
 # 游戏根目录（迁移工程时只需改 tools/game.path.txt）
 $gamePathFile = Join-Path $PSScriptRoot 'game.path.txt'
@@ -92,7 +92,12 @@ function Write-List([string]$out, [System.IO.FileInfo[]]$files) {
 }
 
 # ---- 元数据模板生成 ----
-$neoRange = if ($GameVer -eq '26.4') { '[26.4.0.0-beta,)' } else { "[$GameVer,)" }
+$neoRange = switch -Wildcard ($GameVer) {
+    '26.4'   { '[26.4.0.0-beta,)' }
+    '26.4.1' { '[26.4.1.0-beta,)' }
+    '26.3'   { '[26.3,)' }
+    default  { "[$GameVer,)" }
+}
 $tplNeo = Get-Content (Join-Path $PSScriptRoot 'templates\neoforge.mods.toml.tmpl') -Raw
 $tplNeo = $tplNeo.Replace('{MODVER}', $modVersion).Replace('{NEO_RANGE}', $neoRange)
 $tplNeo = $tplNeo.Replace('{GAMEVER_NEXT}', $nextVer).Replace('{GAMEVER}', $GameVer)

@@ -1,7 +1,7 @@
 ====================================================================
 F3中文翻译与收藏管理 — 技术说明
 作者：黑山大叔  https://space.bilibili.com/19428259  https://github.com/heiheids
-版本：1.0.0   目标：Minecraft 26.4-NeoForge / Java 21+ / class 文件 65
+版本：1.0.2   目标：Minecraft 26.3 / 26.4 / 26.4.1（NeoForge 与 Fabric）/ Java 21+ / class 文件 65
 ====================================================================
 
 一、总体设计
@@ -28,6 +28,19 @@ F3中文翻译与收藏管理 — 技术说明
     加载收藏数据。两个变体共享全部 UI/翻译/收藏代码。
     ⚠ 实测坑：HEAD 注入代码里的裸 return 不能跳过原方法体（原方法体
     仍会执行并覆盖字段），必须用 @Inject(cancellable=true)+ci.cancel()。
+  - 26.3 变体：26.3 的 GUI API 与 26.4 不兼容（条目来自
+    DebugScreenEntries.allEntries()，Identifier 键；Entry.extractContent
+    为 5 参；AbstractWidget.extractRenderState 为 3 参；左键判定用
+    isValidClickButton(buttonInfo()) 而非 button()==0），故使用平行
+    源码树 src/v26.3/java，按 -GameVer 26.3 编译。
+  - 26.4.1 变体：26.4.1 的 GUI API 与 26.4 完全一致（已反汇编核实
+    extractContent(…,boolean)、extractRenderState(GuiGraphicsExtractor)、
+    MouseButtonEvent.isLeftMouse()、Gui.setScreen(Screen) 均相同），
+    复用 src/main/java 源码树，仅元数据版本区间不同（NeoForge
+    [26.4.1.0-beta,)，Fabric >=26.4.1 <26.5）。
+  - 构建脚本按 -GameVer 生成对应元数据：NEO_RANGE 26.4→[26.4.0.0-beta,)，
+    26.4.1→[26.4.1.0-beta,)，26.3→[26.3,)；minecraft 区间为
+    [GameVer,下一小版本)。
 
 二、模块划分（src/main/java/com/heishan/f3zhfav/）
   F3ZhFavMod.java            @Mod 入口；客户端时初始化客户端模块。
